@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reasoning & IQ estimate test</title>
+  <meta name="description" content="A 25-minute reasoning test with pattern, numerical and verbal puzzles. Get an estimated IQ score and a breakdown of your strengths.">
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top"><div class="wrap"><span class="logo">◆ <span class="brand">ReasonIQ</span></span></div></header>
+
+  <main class="wrap">
+    <section id="intro" class="screen">
+      <h1>How sharp is your reasoning?</h1>
+      <p class="lead">Take a <span id="count"></span>-question test of pattern recognition, numerical reasoning and logic. You get an estimated IQ score and a breakdown by skill.</p>
+      <ul class="facts">
+        <li><strong id="minutes"></strong> minutes</li>
+        <li><strong>3</strong> skill areas</li>
+        <li><strong>No</strong> sign-up</li>
+      </ul>
+      <button id="start" class="primary">Start the test</button>
+      <button id="resume" class="link" hidden>View my previous result</button>
+      <p class="fine">Find a quiet spot. No calculator. You can skip questions and go back.</p>
+    </section>
+
+    <section id="quiz" class="screen" hidden>
+      <div class="quiz-head">
+        <span id="progress-text"></span>
+        <span id="timer" class="timer"></span>
+      </div>
+      <div class="progress"><div id="progress-bar"></div></div>
+      <h2 id="prompt"></h2>
+      <div id="visual" class="matrix" hidden></div>
+      <div id="options" class="options"></div>
+      <div class="nav">
+        <button id="back" class="secondary">← Back</button>
+        <button id="skip" class="secondary">Skip</button>
+      </div>
+    </section>
+
+    <section id="result" class="screen" hidden>
+      <div id="teaser">
+        <h1>Test complete!</h1>
+        <p class="lead">Your estimated IQ is <strong id="teaser-range"></strong>.</p>
+        <div class="paycard">
+          <h3>Your full report includes</h3>
+          <ul>
+            <li>Your exact estimated IQ score and percentile</li>
+            <li>Breakdown of pattern, numerical and verbal reasoning</li>
+            <li>A printable certificate with your name</li>
+          </ul>
+          <button id="pay-btn" class="primary"></button>
+          <p class="fine">One-time payment. Secure checkout by Stripe.</p>
+        </div>
+      </div>
+
+      <div id="report" hidden>
+        <p class="eyebrow">Your estimated IQ</p>
+        <div class="score" id="iq"></div>
+        <p class="band" id="band"></p>
+        <p id="pct"></p>
+        <p class="muted" id="raw"></p>
+        <h3>Skill breakdown</h3>
+        <div id="cats"></div>
+        <h3>Certificate</h3>
+        <div class="cert-form">
+          <input id="cert-name-input" placeholder="Your name for the certificate">
+          <button id="print" class="primary">Print / save as PDF</button>
+        </div>
+      </div>
+
+      <p class="disclaimer">This is an online reasoning test for entertainment and self-reflection. The score is an <strong>estimate</strong> and is not a clinical or professionally administered IQ assessment.</p>
+      <button id="retake" class="link">Retake the test</button>
+    </section>
+  </main>
+
+  <div id="certificate" class="certificate">
+    <div class="cert-inner">
+      <p class="cert-brand brand">ReasonIQ</p>
+      <h1>Certificate of Completion</h1>
+      <p>This certifies that</p>
+      <p class="cert-name" id="cert-name"></p>
+      <p>completed the <span class="brand">ReasonIQ</span> reasoning test with an estimated IQ score of</p>
+      <p class="cert-iq" id="cert-iq"></p>
+      <p class="cert-date">Date: <span id="cert-date"></span></p>
+      <p class="cert-note">Estimated score from an online reasoning test. Not a clinical assessment.</p>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
