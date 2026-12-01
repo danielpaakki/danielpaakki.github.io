@@ -6,10 +6,10 @@
   <title>Tietosuojaseloste | Peittava</title>
   <meta name="description" content="Peittava Oy:n tietosuojaseloste. Miten käsittelemme yhteydenottojen ja asiakkaiden henkilötietoja.">
   <meta name="robots" content="noindex">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f5aa6'/%3E%3Cpath d='M10 5c2 1 4-1 6 0s4-1 6 0v10H10z' fill='%23fff'/%3E%3Crect x='9' y='15' width='14' height='3' rx='1' fill='%23fff'/%3E%3Cpath d='M12 18h8l-2 3v6a2 2 0 0 1-4 0v-6z' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231c2a24'/%3E%3Cpath d='M10 5c2 1 4-1 6 0s4-1 6 0v10H10z' fill='%23fff'/%3E%3Crect x='9' y='15' width='14' height='3' rx='1' fill='%23fff'/%3E%3Cpath d='M12 18h8l-2 3v6a2 2 0 0 1-4 0v-6z' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -24,10 +24,10 @@
     </button>
     <nav id="nav" class="nav">
       <a href="index.html#palvelut">Palvelut</a>
-      <a href="index.html#meista">Tietoa meistä</a>
-      <a href="index.html#prosessi">Näin työskentelemme</a>
+      <a href="index.html#tekijat">Tekijät</a>
+      <a href="index.html#prosessi">Näin edetään</a>
       <a href="index.html#ukk">UKK</a>
-      <a href="index.html#tarjous" class="btn btn-small">Ota yhteyttä</a>
+      <a href="index.html#tarjous" class="btn btn-small">Pyydä kartoitus</a>
     </nav>
   </div>
 </header>
@@ -106,18 +106,27 @@
 </main>
 
 <footer class="site-footer">
-  <div class="container footer-inner">
+  <div class="container footer-grid">
     <div>
-      <a href="index.html" class="logo logo-light">
+      <a href="index.html" class="logo logo-light" aria-label="Peittava, etusivulle">
         <img src="logo.png" alt="Peittava" width="839" height="324" loading="lazy">
       </a>
-      <p>Ulkomaalaukset ammattitaidolla.</p>
+      <p>Pientalojen ulkomaalaukset Uudellamaalla.</p>
     </div>
-    <div class="footer-meta">
-      <p>Peittava Oy · Y-tunnus 3519850-4 · <a href="mailto:info@peittava.fi">info@peittava.fi</a> · <a href="tietosuoja.html">Tietosuojaseloste</a></p>
-      <p>© <span id="year">2026</span> Peittava Oy</p>
+    <div>
+      <h2 class="footer-h">Yhteystiedot</h2>
+      <p><a href="tel:+358452059441">Daniel 045 205 9441</a><br><a href="tel:+358452039447">Eevert 045 203 9447</a><br><a href="mailto:info@peittava.fi">info@peittava.fi</a></p>
+    </div>
+    <div>
+      <h2 class="footer-h">Aukiolo ja alue</h2>
+      <p>Arkisin klo 10–16<br>Toiminta-alue: Uusimaa</p>
+    </div>
+    <div>
+      <h2 class="footer-h">Yritys</h2>
+      <p>Peittava Oy<br>Y-tunnus 3519850-4<br><a href="tietosuoja.html">Tietosuojaseloste</a></p>
     </div>
   </div>
+  <div class="container footer-bottom">© <span id="year">2026</span> Peittava Oy</div>
 </footer>
 
 <script src="script.js"></script>

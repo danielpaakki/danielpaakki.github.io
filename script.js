@@ -28,7 +28,7 @@ window.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 
 // Reveal content on scroll, with a short stagger for items in the same row
-const revealEls = document.querySelectorAll(".section-head, .card, .why-list li, .steps li, .ref, .quote, .faq details, .form");
+const revealEls = document.querySelectorAll(".section-head, .menu-group, .price-note, .person, .promises li, .steps li, .faq details, .form");
 if ("IntersectionObserver" in window) {
   const io = new IntersectionObserver((entries) => {
     entries
@@ -40,6 +40,13 @@ if ("IntersectionObserver" in window) {
       });
   }, { threshold: 0.12 });
   revealEls.forEach((el) => { el.classList.add("reveal"); io.observe(el); });
+}
+
+// Mobile bar: hide while the contact form is on screen (it already has the CTA)
+const bar = document.querySelector(".mobile-bar");
+const contact = document.getElementById("tarjous");
+if (bar && contact && "IntersectionObserver" in window) {
+  new IntersectionObserver(([e]) => { bar.style.visibility = e.isIntersecting ? "hidden" : ""; }, { threshold: 0.15 }).observe(contact);
 }
 
 // Footer year
