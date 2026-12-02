@@ -9,6 +9,8 @@
  *      kun kävijä on hyväksynyt kategorian:
  *        <script type="text/plain" data-cookie-category="analytics" src="..."></script>
  *        <script type="text/plain" data-cookie-category="marketing">...</script>
+ *      Kategorian `cookies`-lista (esim. ["_ga", "_ga_*"]) poistetaan, jos kävijä
+ *      perii suostumuksensa; sivu ladataan silloin uudelleen.
  *   4. Linkki, joka avaa asetukset uudelleen (esim. alatunnisteessa):
  *        <a href="#" data-cookie-settings>Evästeasetukset</a>
  *
@@ -39,7 +41,8 @@
       {
         id: "analytics",
         label: "Analytiikka",
-        description: "Anonyymi kävijätilasto, jonka avulla parannamme sivustoa."
+        description: "Google Analytics -kävijätilastot, joiden avulla parannamme sivustoa.",
+        cookies: ["_ga", "_ga_*", "_gid", "_gat*"]
       },
       {
         id: "marketing",
@@ -61,11 +64,35 @@
       return data;
     } catch (e) { return null; }
   }
+  // Poistaa kategorian evästeet (nimet voivat päättyä *-jokerimerkkiin)
+  function clearCookies(patterns) {
+    var host = location.hostname, parts = host.split("."), domains = [""];
+    for (var i = 0; i < parts.length - 1; i++) domains.push("; domain=." + parts.slice(i).join("."));
+    document.cookie.split(";").forEach(function (c) {
+      var name = c.split("=")[0].trim();
+      var hit = patterns.some(function (p) {
+        return p.slice(-1) === "*" ? name.indexOf(p.slice(0, -1)) === 0 : name === p;
+      });
+      if (hit) domains.forEach(function (d) {
+        document.cookie = name + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/" + d;
+      });
+    });
+  }
+
   function save(choices) {
+    var prev = read(), revoked = false;
+    cfg.categories.forEach(function (c) {
+      if (prev && prev.choices[c.id] && !choices[c.id]) {
+        revoked = true;
+        if (c.cookies) clearCookies(c.cookies);
+      }
+    });
     var data = { version: cfg.version, time: Date.now(), choices: choices };
     try { localStorage.setItem(cfg.storageKey, JSON.stringify(data)); } catch (e) {}
     apply(choices);
     document.dispatchEvent(new CustomEvent("evasteet:change", { detail: choices }));
+    // Jo ladattuja skriptejä ei voi pysäyttää, joten peruttu suostumus vaatii uudelleenlatauksen
+    if (revoked) location.reload();
   }
 
   // ---------- Suostumusta vaativat skriptit ----------
